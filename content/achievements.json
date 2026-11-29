@@ -141,6 +141,12 @@
             "discovered": "arcade_toyplane"
           },
           {
+            "discovered": "arcade_mech"
+          },
+          {
+            "discovered": "arcade_spacegod"
+          },
+          {
             "discovered": "arcade_smartest"
           },
           {
@@ -148,6 +154,9 @@
           },
           {
             "discovered": "vw_devdesk"
+          },
+          {
+            "discovered": "vw_lounge_megabytes"
           },
           {
             "discovered": "boutique_collection"

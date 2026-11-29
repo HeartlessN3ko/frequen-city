@@ -1,6 +1,6 @@
 {
   "title": "Frequen City: Missing User",
-  "seconds": 58,
+  "seconds": 61,
   "sections": [
     {
       "title": "Created by",
@@ -17,9 +17,15 @@
     },
     {
       "title": "Music in the city",
+      "_note": "[CANDIDATE] Every song now heard in the game (public/assets/audio/music/MANIFEST.json plus src/core/music-catalog.js). All source files are in Skye's folder 'FCMU - ChaosDesigned Songs'; 'The Sicks' is read from the file name 'FCMU - Police -Funky- The Sicks', like 'Taku' in the rooftop file. 'Never Let Go' no longer plays anywhere, so it is off the list.",
       "names": [
-        "“Never Let Go” · “Our Youth Never Dies” — Taku",
-        "“Cold Hearted Machine” · “Mushroom Land” — ChaosDesigned",
+        "“Our Youth Never Dies” — Taku",
+        "“Funky” — The Sicks",
+        "“Opening Theme” · “1000 Clues” · “Fragmented Memories” · “Hold Me Close 3” · “Automation” · “Sleepless Night” — ChaosDesigned",
+        "“The Future of Automation (Open Seas Mix)” · “Like Father Like Son” · “Something Fun” · “Omaha” · “Super Pop” · “Angelinos” — ChaosDesigned",
+        "“Eat. Sleep. Play. Destroy” · “Cold Hearted Machine” · “Mushroom Land” — ChaosDesigned",
+        "“Gotta Get High” · “Tomorrow Never Forgets” — ChaosDesigned",
+        "“Port oMento (Triplicate ReMix)” — Black Elvis, The Sicks and ChaosDesigned",
         "“Paper Fields — Tactical Victory Mix” — Toy Plane: Alien Assault",
         "Savage Cat Productions"
       ]
@@ -59,14 +65,15 @@
   ],
   "closing": "Missing for: a few hours.",
   "music": {
-    "title": "Never Let Go",
+    "_note": "Skye 2026-11-19: the rooftop song plays on; talking to Skye drops its volume; the credits come up at about 1:11 and the roll ends about 2:10. Beat grid measured from the kick drum: 163.6 BPM, beat 96 = 35.624 s, beat 160 = 59.095 s (16-bar verse loop while reading), build from beat 184 = 67.897 s, drop at beat 192 = 70.831 s, beat 352 = 129.51 s. `seconds` = 129.51 - 67.897 - 0.6.",
+    "title": "Our Youth Never Dies",
     "artist": "Taku",
-    "src": "assets/audio/taku-never-let-go.mp3",
-    "verseStart": 33.25,
-    "verseEnd": 65.25,
+    "src": "assets/audio/music/rooftop-our-youth-never-dies-taku.ogg",
+    "verseStart": 35.624,
+    "verseEnd": 59.095,
     "verseGain": 0.16,
-    "chorusDownbeat": 81.25,
-    "pickupSeconds": 0.55
+    "chorusDownbeat": 70.831,
+    "pickupSeconds": 2.934
   },
   "sunset": {
     "video": "assets/city/roof-credits.mp4",

@@ -1,5 +1,12 @@
 {
+  "_entries": "[CANDIDATE] Round 7 (judge 7a): “Police is marked on your napkin” went stale once the Chief briefed you; after the briefing the officer uses again_case instead.",
   "entries": [
+    {
+      "when": {
+        "flag": "briefed"
+      },
+      "node": "again_case"
+    },
     {
       "when": {
         "flag": "met_officer"
@@ -61,6 +68,12 @@
     "again": {
       "speaker": "port_officer",
       "text": "Police is marked on your napkin. Open Map whenever you’re ready.",
+      "end": true
+    },
+    "again_case": {
+      "speaker": "port_officer",
+      "text": "You’re on the case now. Keep that report handy. Open Map whenever you’re ready.",
+      "_note": "[CANDIDATE] Round 7: later-stage revisit line, built from the officer’s own lines (“Keep that report handy”, “Open Map whenever you’re ready”).",
       "end": true
     }
   }

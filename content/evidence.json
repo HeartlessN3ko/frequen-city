@@ -19,82 +19,94 @@
     "code": "E1",
     "kind": "essential",
     "title": "Bar pickup confirmation",
-    "description": "A pickup slip stuck to Skye’s fridge: one order of food and snacks from the bar, marked “ready for pickup today”.",
+    "description": "A pickup slip on Skye’s fridge: one order of food and snacks. A number is written in the corner: {roofDigit1}. It is marked 1 of 4.",
+    "_note": "[CANDIDATE] trimmed for N.4 (was 53 words with title and points)",
     "source": "Skye's apartment",
     "print": {
       "style": "cue",
       "lines": [
         "BAR · PICKUP SLIP",
         "Food and snacks",
-        "COLLECT AT THE BAR"
+        "COLLECT AT THE BAR",
+        "No. 1 of 4 · {roofDigit1}"
       ]
     },
     "boardImage": "assets/evidence/e1_pickup.jpg",
     "points": "The slip names The Bar. It records an order, but there’s no signature for collection.",
     "place": "apartment",
-    "strengthen": "On its own, the slip shows an order was placed. It doesn’t show who collected it."
+    "strengthen": "On its own, the slip shows an order was placed. It doesn’t show who collected it.",
+    "_code": "[CANDIDATE] Skye 2026-11-20: each essential clue carries one roof-door digit, in order E1 to E4."
   },
   "e2_transfer": {
     "code": "E2",
     "kind": "essential",
     "title": "Last activity log",
-    "description": "The activity log on Leevee’s desk: Skye requested the latest song renders be transferred to “Frequency Tower”. Status: delivered. Her earlier transfers in the log all went to Voidworks.",
+    "description": "On Leevee’s desk. Status: delivered. A number is written in the corner: {roofDigit2}. It is marked 2 of 4.",
     "source": "SLOS Headquarters · Leevee’s desk",
     "print": {
       "style": "cue",
       "lines": [
         "SLOS · ACTIVITY LOG",
         "Requested by Skye",
-        "Earlier renders · Voidworks",
-        "Latest renders · Frequency Tower"
+        "Earlier song renders · Voidworks",
+        "Latest song renders · Savage Cat Productions",
+        "No. 2 of 4 · {roofDigit2}"
       ]
     },
-    "boardImage": "assets/evidence/e2_transfer.jpg",
-    "points": "Skye asked for the latest renders to go to Frequency Tower. Her earlier requests went to Voidworks.",
+    "boardImage": "assets/evidence/e2_transfer-savage-cat.jpg",
+    "points": "Skye asked for her latest song renders to go to Savage Cat Productions. Every earlier batch went to Voidworks. Ask Voidworks what changed.",
+    "_note": "[CANDIDATE] trimmed for N.4 (was 69 words with title and points; the destination and earlier transfers now read only in points). Items 85, 86: the renders' destination was “Frequency Tower” (in the description, the print line and points), which made the studio the finale tower. It now names Savage Cat Productions, where E4 is read. Round 7 (judge 7b): the screen said music, this card said renders; all E2 text now says “song renders” (the dev’s and engineer’s word).",
     "place": "slos-hq",
-    "strengthen": "The log shows where the music went and who asked. It doesn’t show what happened after it arrived."
+    "strengthen": "The log shows where the song renders went and who asked. It doesn’t show what happened after it arrived.",
+    "_code": "[CANDIDATE] Skye 2026-11-20: each essential clue carries one roof-door digit, in order E1 to E4."
   },
   "e3_sighting": {
     "code": "E3",
     "kind": "essential",
     "title": "Bartender's sighting",
-    "description": "The bartender handed Skye her food and watched her head toward Frequency Tower, snacks in one arm. Later, Leevee came in asking where she went.",
+    "description": "The bartender handed Skye her food. Later, Leevee came in asking where she went. A number is written in the corner: {roofDigit3}. It is marked 3 of 4.",
+    "_note": "[CANDIDATE] trimmed for N.4 (was 52 words with title and points; the direction she walked now reads only in points)",
     "source": "The bar",
     "print": {
       "style": "cue",
       "lines": [
         "WITNESS STATEMENT",
         "Bartender",
-        "Collected order · walked toward tower"
+        "Collected order · walked toward tower",
+        "No. 3 of 4 · {roofDigit3}"
       ]
     },
     "boardImage": "assets/evidence/e3_sighting.jpg",
     "points": "She left The Bar carrying her order, heading toward Frequency Tower.",
     "place": "bar-street",
-    "strengthen": "The bartender saw which way she went. It doesn’t show where she ended up."
+    "strengthen": "The bartender saw which way she went. It doesn’t show where she ended up.",
+    "_code": "[CANDIDATE] Skye 2026-11-20: each essential clue carries one roof-door digit, in order E1 to E4."
   },
   "e4_access": {
     "code": "E4",
     "kind": "essential",
     "title": "Tower access records",
-    "description": "A rooftop entry was logged outside normal hours. The maintenance slip notes that the roof door code follows the tower’s original dedication year.",
+    "description": "Someone entered Frequency Tower’s roof outside normal hours. A number is written in the corner: {roofDigit4}. It is marked 4 of 4.",
+    "_description": "[CANDIDATE] Round 7 (judge 7b): was “A rooftop entry was logged outside normal hours.” It now names Frequency Tower’s roof, the finale roof, and points gives the next step. The print header was “TOWER · ENTRY LOG”; points was “Someone used the rooftop entrance outside normal hours. The log doesn’t name them.”",
     "source": "Savage Cat Productions",
     "print": {
       "style": "cue",
       "lines": [
-        "TOWER · ENTRY LOG",
+        "FREQUENCY TOWER · ENTRY LOG",
         "Rooftop access",
-        "Door code · dedication year"
+        "No. 4 of 4 · {roofDigit4}"
       ]
     },
-    "boardImage": "assets/evidence/e4_access.jpg",
-    "points": "Someone used the rooftop entrance outside normal hours. The log doesn’t name them.",
+    "boardImage": "assets/evidence/e4_access-entry-log.jpg",
+    "_note": "Item 86: read from the entry log panel beside the Savage Cat (Silver tower) doors on the studio street; the board photo is that panel. The old coffee-table photo (e4_access.jpg) is no longer used.",
+    "points": "The log doesn’t name who went up. The rooftop is worth checking.",
     "place": "studio",
-    "strengthen": "The log shows someone went up to the roof. It doesn’t show who."
+    "strengthen": "The log shows someone went up to the roof. It doesn’t show who.",
+    "_code": "[CANDIDATE] Skye 2026-11-20: each essential clue carries one roof-door digit, in order E1 to E4."
   },
   "police_activity": {
     "kind": "theory",
-    "title": "Last known activity report",
+    "title": "Police statement",
     "description": "The department’s version of events: “She was online. Then she wasn’t.” Signed by four officers, none of whom checked.",
     "source": "Police Department",
     "boardImage": "assets/evidence/police_activity.jpg",
@@ -111,7 +123,8 @@
   "slos_theories": {
     "kind": "theory",
     "title": "Agent theories",
-    "description": "The agents’ working theories, each proposed with total confidence: (1) she gave herself one of her own Great Generals orders and went elsewhere; (2) a standing order from the Realm finally fired; (3) a private video went public and she’s hiding from fame; (4) the government; (5) one of her MEGA-BYTES hatched; (6) the city model in the garage swallowed her.",
+    "_note": "[CANDIDATE] trimmed for N.4 (was 50 words)",
+    "description": "Six agents, six theories: she’s off chasing a new idea (Opus); the real mystery is whoever looks for her (Sonnet); nobody wrote a proper spec (Haiku); it’s an engagement play (Grok); one of her MEGA-BYTES hatched (Terra); a scale bug shrank her (Sprocket).",
     "source": "SLOS Headquarters",
     "boardImage": "assets/evidence/slos_theories.jpg",
     "image": "assets/evidence/slos_theories.jpg"
@@ -132,19 +145,11 @@
     "boardImage": "assets/evidence/sg_tokyo.jpg",
     "image": "assets/evidence/sg_tokyo.jpg"
   },
-  "bar_patron": {
-    "kind": "theory",
-    "title": "A regular's account",
-    "description": "A regular swears Skye left in a black van, or a red one, or got carried off by a very large bird. Unreliable, but very committed.",
-    "source": "The bar",
-    "boardImage": "assets/evidence/bar_patron.jpg",
-    "image": "assets/evidence/bar_patron.jpg"
-  },
   "roof_stain": {
     "kind": "theory",
     "title": "Red stain",
-    "description": "A red smear on the deck. It smells suspiciously like ketchup.",
-    "source": "Frequency Tower rooftop",
+    "description": "A red smear on a stair step. It smells suspiciously like ketchup.",
+    "source": "Frequency Tower stairwell",
     "boardImage": "assets/evidence/roof_stain.jpg",
     "image": "assets/evidence/roof_stain.jpg"
   },
@@ -160,7 +165,7 @@
     "kind": "theory",
     "title": "Knife",
     "description": "A knife with crumbs on the blade. The kind the bar hands out with the food.",
-    "source": "Frequency Tower rooftop",
+    "source": "Frequency Tower stairwell",
     "boardImage": "assets/evidence/roof_knife.jpg",
     "image": "assets/evidence/roof_knife.jpg"
   },

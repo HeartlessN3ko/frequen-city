@@ -48,12 +48,36 @@
     "leevee_library",
     "npc_neighbor",
     "npc_bar_regular",
+    "npc_smarterchild",
     "npc_club_patron_a",
     "npc_club_patron_b",
-    "port_outside"
+    "npc_studio_lounge",
+    "police_evidence_clerk",
+    "police_briefing_officer",
+    "museum_visitor_oracle",
+    "museum_visitor_commons",
+    "voidworks_bench_dev",
+    "studio_keyboardist",
+    "port_outside",
+    "port_security_a",
+    "port_security_b",
+    "port_security_c",
+    "port_pickup_passenger",
+    "police_street_visitor",
+    "police_door_officer",
+    "bar_street_patron",
+    "boutique_street_shopper",
+    "club_street_regular",
+    "club_bartender",
+    "library_street_reader",
+    "museum_street_visitor",
+    "studio_street_resident",
+    "voidworks_street_resident",
+    "slos_hq_street_resident"
   ],
   "cinematics": [
-    "opening"
+    "opening",
+    "rooftop_stairs"
   ],
   "titleBackdrop": {
     "location": "usb-port",
@@ -127,6 +151,7 @@
     "selectHint": "Choose the body you’ll use to investigate."
   },
   "config": {
-    "towerYear": "1987"
+    "_roofCode": "Skye 2026-11-20: random four digits; each essential clue E1-E4 carries one, in order.",
+    "roofCode": "7756"
   }
 }

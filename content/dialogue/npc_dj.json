@@ -5,6 +5,12 @@
   "entries": [
     {
       "when": {
+        "seen": "npc_dj#play"
+      },
+      "node": "back2"
+    },
+    {
+      "when": {
         "seen": "npc_dj#a"
       },
       "node": "back"
@@ -51,6 +57,24 @@
           }
         },
         {
+          "id": "n_dj_play",
+          "text": "Can the band go on now?",
+          "next": "play",
+          "when": {
+            "not": {
+              "seen": "npc_dj#play"
+            }
+          }
+        },
+        {
+          "id": "n_dj_encore",
+          "text": "One more song?",
+          "next": "encore",
+          "when": {
+            "seen": "npc_dj#play"
+          }
+        },
+        {
           "id": "n_dj_bye",
           "text": "Just here for the music.",
           "next": "end"
@@ -70,6 +94,33 @@
     "end": {
       "speaker": "dj",
       "text": "Ask the bar for a Sideband Reserve. Trust me.",
+      "end": true
+    },
+    "back2": {
+      "speaker": "dj",
+      "text": "The detective's back. The twins want an encore. The twins always want an encore.",
+      "next": "menu"
+    },
+    "play": {
+      "speaker": "dj",
+      "text": "In five. Fine, for a detective: four. Three. Two. Hit it!",
+      "effects": [
+        {
+          "do": "emit",
+          "event": "concert:start"
+        }
+      ],
+      "end": true
+    },
+    "encore": {
+      "speaker": "dj",
+      "text": "Encore! Same song. It's the only one they've rehearsed.",
+      "effects": [
+        {
+          "do": "emit",
+          "event": "concert:start"
+        }
+      ],
       "end": true
     }
   }

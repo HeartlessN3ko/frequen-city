@@ -3,7 +3,8 @@
 Every file in `amb/` and `sfx/` is made only from CC0 (public domain dedication) recordings or from sound
 synthesized with ffmpeg. No attribution is required, so nothing was added to `content/credits.json`.
 Licences were read on each source page on 2026-11-18. The music files in this folder are Skye's own and are not
-covered here.
+covered by the CC0 statement; the `music/` folder is listed in the Music section at the end, together with one
+ambience loop whose licence is still an open question.
 
 Licence for every source below: Creative Commons 0 — https://creativecommons.org/publicdomain/zero/1.0/
 
@@ -11,6 +12,8 @@ Freesound recordings were taken from the site's own high-quality MP3 preview of 
 no account), then cut, mixed, levelled and re-encoded.
 
 ## Ambience loops — `amb/` (36.5 s, MP3 44.1 kHz stereo 96 kbps, about -29 to -32.5 LUFS)
+
+**Removed 2026-11-20:** all eleven loops below were deleted at Skye's instruction, and their `ambience` references were removed from the location files. The table is kept as a record of the former sources.
 
 Each loop is a 40.5 s stretch whose last 4 s are crossfaded into its first 4 s (equal power), with 8 ms fades at the
 file ends so a player that leaves a small gap when looping does not click.
@@ -63,9 +66,47 @@ mallet, bell, beep and buzz voices in D Dorian, no samples). The matching MIDI c
 | `enter` | entering a building or room (Dm9) |
 | `exit` | stepping out to the city (Fmaj9) |
 | `travel` | street-to-street map travel |
+| `collect` | an About Skye discovery collected (soft Fmaj7 on electric piano and mallet; synthesized by `tools/sfx-music/build-collect-cue.py`, added 2026-11-22) |
 | `evidence` | ordinary evidence added |
 | `clue` | essential clue found |
 | `deduce` | deduction confirmed (ii–V–i) |
 | `achievement` | achievement unlocked |
 | `key`, `unlock`, `denied` | keypad digit, right code, wrong code |
 | `unlink` | removing a Board string |
+
+## Music — `music/` (Ogg Vorbis q5, added 2026-11-20)
+
+Licence: Skye's own music (ChaosDesigned), used in the game with her permission. Not CC0 and not for reuse outside
+the game. The sources are Skye's files in `Desktop\FCMU - ChaosDesigned Songs\`; they were copied and converted,
+never modified. Full songs are normalised to -16 LUFS integrated, -1.5 dBTP (two-pass ffmpeg loudnorm, linear).
+`music/MANIFEST.json` lists every file's source path, duration, measured loudness, intended use and whether it loops.
+
+| File | Source file | Use |
+|---|---|---|
+| `overworld-opening-theme.ogg` | `FCMU - Opening_Overworld Theme.wav` | overworld / opening |
+| `pause-menu-1000-clues.ogg` | `FCMU - Pause Menu - 1000 Clues.wav` | pause and menus |
+| `apartment-fragmented-memories.ogg` | `FCMU - Skye's Room - Fragmented Memories.wav` | apartment (Skye's room) |
+| `police-funky-the-sicks.ogg` | `FCMU - Police -Funky- The Sicks.mp3` | police |
+| `boutique-hold-me-close-3.ogg` | `FCMU - S&G - Hold Me Close 3.wav` | boutique (Stealth & Glitter) |
+| `museum-automation.ogg` | `FCMU -  Museum - Automation.wav` | museum |
+| `library-sleepless-night.ogg` | `FCMU - Library - Sleepless Night.wav` | library |
+| `voidworks-future-of-automation-open-seas-mix.ogg` | `FCMU-VoidworksThe Future of Automation - Open Seas Mix.wav` | voidworks |
+| `slos-hq-like-father-like-son.ogg` | `FCMU - SLOS - Like Father Like Son.wav` | slos-hq |
+| `club-something-fun.ogg` | `FCMU -  Club Suno - Something fun.wav` | club (The Suno Club) |
+| `bar-omaha.ogg` | `FCMU - The Bar - Omaha.wav` | bar |
+| `studio-angelinos-v1.ogg` | `Angelinos (Version 1).mp3` | studio playlist |
+| `studio-desk-gotta-get-high.ogg` | `Savage Cat Studios Songs\Gotta get high.wav` | studio listening desk |
+| `studio-desk-like-father-like-son.ogg` | `Savage Cat Studios Songs\Like Father Like Son.wav` | studio listening desk |
+| `studio-desk-port-omento-triplicate-remix.ogg` | `Savage Cat Studios Songs\Port oMento (Triplicate ReMix).mp3` | studio listening desk |
+| `studio-desk-tomorrow-never-forgets.ogg` | `Savage Cat Studios Songs\Tomorrow Never Forgets.wav` | studio listening desk |
+| `studio-super-pop-savage-cat.ogg` | `FCMU- Savage Cat Studio-Super pop.wav` | studio interior (clean 9.9 s seamless loop) |
+| `studio-window-super-pop.ogg` | `FCMU- Savage Cat Studio-Super pop.wav` | studio exterior: heard through a sound-resistant window (small-room reverb, 300 Hz high-pass, 2.5 kHz low-pass), seamless loop, -26 LUFS |
+| `rooftop-our-youth-never-dies-taku.ogg` | `FCMU-Rooftop -Our Youth Never Dies- Taku.mp3` | rooftop |
+| `rooftop-behind-wall.ogg` | `FCMU-Rooftop -Our Youth Never Dies- Taku.mp3` | stairwell: same filtering as the studio window, -26 LUFS, same length as the clean rooftop file |
+
+### Airport ambience (Skye's decision, 2026-11-20)
+
+`music/port-airport-ambience-loop.ogg` (Port Authority ambience, a 3:00 seamless loop at -30 LUFS) is cut from
+`FCMU Sound Effects\Airport Sounds - One Hour!!! The Most Complete Airport Ambience!.mp3` (source 320 s to 503 s),
+a file from Skye's own sound-effects folder. Its author and licence are unknown. Skye chose to use it at the Port
+(location `ambience`) at 14% (`AMBIENCE_LEVEL` in `src/data/tunables-audio.js`), under the location music.

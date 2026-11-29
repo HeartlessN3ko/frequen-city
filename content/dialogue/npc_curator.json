@@ -1,8 +1,23 @@
 {
+  "_note": "Repeat visits rotate back/back2/back3 through the talk:curator flag. back2 and back3 approved by Skye 2026-11-20 (item 78; back3 in her words).",
   "start": "a",
   "hub": "menu",
   "farewell": "end",
   "entries": [
+    {
+      "when": {
+        "flag": "talk:curator",
+        "equals": 2
+      },
+      "node": "back2"
+    },
+    {
+      "when": {
+        "flag": "talk:curator",
+        "equals": 3
+      },
+      "node": "back3"
+    },
     {
       "when": {
         "seen": "npc_curator#a"
@@ -19,7 +34,72 @@
     "back": {
       "speaker": "curator",
       "text": "Back for another lap? The exhibits haven’t moved. Mostly.",
-      "next": "menu"
+      "next": "more",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:curator",
+          "value": 2
+        }
+      ]
+    },
+    "back2": {
+      "speaker": "curator",
+      "text": "Half of these took Skye years. The other half took one very long weekend. The plaques don’t say which. That’s the fun.",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:curator",
+          "value": 3
+        }
+      ],
+      "next": "more"
+    },
+    "back3": {
+      "speaker": "curator",
+      "text": "If something in here looks unfinished, that’s because Skye likes building more than testing.",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:curator",
+          "value": 1
+        }
+      ],
+      "next": "more"
+    },
+    "more": {
+      "when": {
+        "any": [
+          {
+            "all": [
+              {
+                "flag": "briefed"
+              },
+              {
+                "not": {
+                  "seen": "npc_curator#skye"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "seen": "npc_curator#tour"
+            }
+          },
+          {
+            "not": {
+              "seen": "npc_curator#about"
+            }
+          }
+        ]
+      },
+      "next": "menu",
+      "elseNext": "bye"
+    },
+    "bye": {
+      "end": true,
+      "final": true
     },
     "menu": {
       "choices": [

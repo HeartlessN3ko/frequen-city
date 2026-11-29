@@ -43,7 +43,8 @@
     }
   },
   "studio_arrive": {
-    "text": "Frequency Tower. Music lives here — some of it loud, all of it on purpose.",
+    "text": "The EQ towers. Music lives here — some of it loud, all of it on purpose.",
+    "_note": "[CANDIDATE] Item 85: was “Frequency Tower. Music lives here…”; the studios are in the two middle EQ towers, not Frequency Tower.",
     "audio": {
       "masc": null,
       "fem": null
@@ -92,7 +93,7 @@
     }
   },
   "rooftop_stain": {
-    "text": "A red smear on the deck. I leaned in. Was that tomato?",
+    "text": "A red smear on the step. I leaned in. Was that ketchup?",
     "audio": {
       "masc": null,
       "fem": null
@@ -176,7 +177,8 @@
     }
   },
   "police_board": {
-    "text": "Maps, clippings, a tangle of pins. Somebody here believed in red string.",
+    "text": "Three open cases on one board: lost packets, an identity check, and the missing user.",
+    "_note": "[CANDIDATE] Fix round 8 (judge 8a N.1): was “Maps, clippings, a tangle of pins. Somebody here believed in red string.”; the board shows three typed case cards (Lost packets, Identity check, Missing user) and no maps, clippings, pins or string.",
     "audio": {
       "masc": null,
       "fem": null

@@ -1,8 +1,37 @@
 {
+  "_note": "Repeat visits after the sighting rotate after/after2/after3 through the talk:bartender flag.",
   "start": "hello",
   "hub": "menu",
   "farewell": "end",
   "entries": [
+    {
+      "when": {
+        "all": [
+          {
+            "evidence": "e3_sighting"
+          },
+          {
+            "flag": "talk:bartender",
+            "equals": 2
+          }
+        ]
+      },
+      "node": "after2"
+    },
+    {
+      "when": {
+        "all": [
+          {
+            "evidence": "e3_sighting"
+          },
+          {
+            "flag": "talk:bartender",
+            "equals": 3
+          }
+        ]
+      },
+      "node": "after3"
+    },
     {
       "when": {
         "evidence": "e3_sighting"
@@ -102,12 +131,45 @@
       "speaker": "bartender",
       "text": "Same story as before, detective. Food, snacks, Frequency Tower. If you find her, tell her the ketchup’s on the house.",
       "end": true,
-      "final": true
+      "final": true,
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:bartender",
+          "value": 2
+        }
+      ]
     },
     "end": {
       "speaker": "bartender",
       "text": "Come back anytime.",
       "end": true
+    },
+    "after2": {
+      "speaker": "bartender",
+      "text": "We send a real knife out with every takeaway. Plastic ones lack conviction. If you find hers, I’d like it back.",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:bartender",
+          "value": 3
+        }
+      ],
+      "end": true,
+      "final": true
+    },
+    "after3": {
+      "speaker": "bartender",
+      "text": "You’ve been in here more than my regulars today. I opened you a tab. It’s empty. It’s a start.",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:bartender",
+          "value": 1
+        }
+      ],
+      "end": true,
+      "final": true
     }
   }
 }

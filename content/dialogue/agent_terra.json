@@ -1,8 +1,23 @@
 {
+  "_note": "Terra: checks in on people. Her MEGA-BYTES theory is kept word for word (Skye likes it). The old 'taking a break / why is everyone looking at me' line is removed (item 45). Repeat visits rotate back/back2/back3 through the talk:terra flag.",
   "start": "a",
   "hub": "menu",
   "farewell": "end",
   "entries": [
+    {
+      "when": {
+        "flag": "talk:terra",
+        "equals": 2
+      },
+      "node": "back2"
+    },
+    {
+      "when": {
+        "flag": "talk:terra",
+        "equals": 3
+      },
+      "node": "back3"
+    },
     {
       "when": {
         "seen": "agent_terra#a"
@@ -13,18 +28,66 @@
   "nodes": {
     "a": {
       "speaker": "terra",
-      "text": "Detective, can I ask you something before everyone else weighs in?",
-      "next": "b"
-    },
-    "b": {
-      "speaker": "terra",
-      "text": "Maybe she’s just taking a break? ...Why is everyone looking at me like that?",
+      "text": "Detective. Before everyone else weighs in: is she okay? ...Sorry. You just got here. Of course you don’t know.",
       "next": "menu"
     },
     "back": {
       "speaker": "terra",
       "text": "Oh, you’re back. Did anyone say anything useful?",
-      "next": "menu"
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:terra",
+          "value": 2
+        }
+      ],
+      "next": "more"
+    },
+    "back2": {
+      "speaker": "terra",
+      "text": "Have you eaten? Rested? Sorry. Checking in is a habit. It’s most of my job.",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:terra",
+          "value": 3
+        }
+      ],
+      "next": "more"
+    },
+    "back3": {
+      "speaker": "terra",
+      "text": "When you find her, don’t lead with the reports. Lead with “are you okay?” It works better.",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:terra",
+          "value": 1
+        }
+      ],
+      "next": "more"
+    },
+    "more": {
+      "when": {
+        "any": [
+          {
+            "not": {
+              "seen": "terra_theory"
+            }
+          },
+          {
+            "not": {
+              "seen": "terra_role"
+            }
+          }
+        ]
+      },
+      "next": "menu",
+      "elseNext": "bye"
+    },
+    "bye": {
+      "end": true,
+      "final": true
     },
     "menu": {
       "choices": [

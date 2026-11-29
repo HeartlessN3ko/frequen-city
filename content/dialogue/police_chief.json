@@ -1,10 +1,53 @@
 {
+  "_note": "Repeat visits rotate sent/sent2/sent3 (talk:chief) while the case is open and closed/closed2 (talk:chief_closed) after it.",
   "entries": [
+    {
+      "when": {
+        "all": [
+          {
+            "flag": "case:complete"
+          },
+          {
+            "flag": "talk:chief_closed",
+            "equals": 2
+          }
+        ]
+      },
+      "node": "closed2"
+    },
     {
       "when": {
         "flag": "case:complete"
       },
       "node": "closed"
+    },
+    {
+      "when": {
+        "all": [
+          {
+            "flag": "unlocked:apartment"
+          },
+          {
+            "flag": "talk:chief",
+            "equals": 2
+          }
+        ]
+      },
+      "node": "sent2"
+    },
+    {
+      "when": {
+        "all": [
+          {
+            "flag": "unlocked:apartment"
+          },
+          {
+            "flag": "talk:chief",
+            "equals": 3
+          }
+        ]
+      },
+      "node": "sent3"
     },
     {
       "when": {
@@ -36,12 +79,19 @@
     "again": {
       "speaker": "chief",
       "text": "Back already? Her address is still on file here.",
-      "next": "menu"
+      "next": "more"
     },
     "sent": {
       "speaker": "chief",
       "text": "Robot Arms Apartments is on your map now. Good luck, Detective.",
-      "next": "menu"
+      "next": "more",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:chief",
+          "value": 2
+        }
+      ]
     },
     "menu": {
       "choices": [
@@ -142,7 +192,79 @@
       "speaker": "chief",
       "text": "Dispatch got your call. I filed the good news. Just once this time.",
       "end": true,
+      "final": true,
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:chief_closed",
+          "value": 2
+        }
+      ]
+    },
+    "sent2": {
+      "speaker": "chief",
+      "text": "Any leads? Don’t tell me. I’ll file them, and then nobody will ever see them again.",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:chief",
+          "value": 3
+        }
+      ],
+      "next": "more"
+    },
+    "sent3": {
+      "speaker": "chief",
+      "text": "The agents filed another report. It says “still missing” and has a sad face on it. I’m counting that as an update.",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:chief",
+          "value": 1
+        }
+      ],
+      "next": "more"
+    },
+    "closed2": {
+      "speaker": "chief",
+      "text": "Case closed, and only four officers have taken credit so far. That’s a department record.",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:chief_closed",
+          "value": 1
+        }
+      ],
+      "end": true,
       "final": true
+    },
+    "more": {
+      "when": {
+        "any": [
+          {
+            "not": {
+              "seen": "pc_how_long"
+            }
+          },
+          {
+            "not": {
+              "seen": "pc_suspects"
+            }
+          },
+          {
+            "not": {
+              "seen": "pc_why_you"
+            }
+          },
+          {
+            "not": {
+              "flag": "briefed"
+            }
+          }
+        ]
+      },
+      "next": "menu",
+      "elseNext": "bye"
     }
   }
 }

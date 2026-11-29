@@ -1,4 +1,5 @@
 {
+  "_note": "Repeat visits rotate again/again2/again3 through the talk:rookie flag; the address hint still wins while the player is briefed but has not found the address.",
   "entries": [
     {
       "when": {
@@ -14,6 +15,26 @@
         ]
       },
       "node": "address"
+    },
+    {
+      "when": {
+        "flag": "talk:rookie",
+        "equals": 2
+      },
+      "node": "again2"
+    },
+    {
+      "when": {
+        "flag": "talk:rookie",
+        "equals": 3
+      },
+      "node": "again3"
+    },
+    {
+      "when": {
+        "seen": "police_rookie#a"
+      },
+      "node": "again"
     }
   ],
   "start": "a",
@@ -29,6 +50,55 @@
       "speaker": "rookie",
       "text": "Her address? It’s somewhere in this station. I found the coffee machine first, if that helps.",
       "next": "menu"
+    },
+    "again": {
+      "speaker": "rookie",
+      "text": "Still here! I’ve been guarding the coffee machine. Nobody’s taken it, so I think I’m good at this.",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:rookie",
+          "value": 2
+        }
+      ],
+      "next": "more"
+    },
+    "again2": {
+      "speaker": "rookie",
+      "text": "The chief said I’m doing great. Didn’t look up, though. I think that’s trust.",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:rookie",
+          "value": 3
+        }
+      ],
+      "next": "more"
+    },
+    "again3": {
+      "speaker": "rookie",
+      "text": "I started my own case board. It has one pin so far. I’m building slowly.",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:rookie",
+          "value": 1
+        }
+      ],
+      "next": "more"
+    },
+    "more": {
+      "when": {
+        "not": {
+          "seen": "pr_what"
+        }
+      },
+      "next": "menu",
+      "elseNext": "bye"
+    },
+    "bye": {
+      "end": true,
+      "final": true
     },
     "menu": {
       "choices": [

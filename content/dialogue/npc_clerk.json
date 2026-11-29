@@ -60,12 +60,7 @@
     "skye": {
       "speaker": "clerk",
       "text": "Obviously she went to Tokyo Fashion Week. Didn’t tell anyone. Iconic. I’d do the same.",
-      "effects": [
-        {
-          "do": "giveEvidence",
-          "id": "sg_tokyo"
-        }
-      ],
+      "_note": "[CANDIDATE] Round 7 (judge N.7): the Tokyo joke no longer files sg_tokyo; a joke is not evidence. The sg_tokyo card stays in evidence.json, unused.",
       "end": true
     },
     "about": {

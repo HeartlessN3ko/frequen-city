@@ -1,12 +1,93 @@
 {
+  "_note": "Sonnet: drafts, tone, an unfinished poem. The theory winks at the case's theme without giving away the ending. Repeat visits rotate again/again2/again3 through the talk:sonnet flag.",
   "start": "a",
   "hub": "menu",
   "farewell": "end",
+  "entries": [
+    {
+      "when": {
+        "flag": "talk:sonnet",
+        "equals": 2
+      },
+      "node": "again2"
+    },
+    {
+      "when": {
+        "flag": "talk:sonnet",
+        "equals": 3
+      },
+      "node": "again3"
+    },
+    {
+      "when": {
+        "seen": "agent_sonnet#a"
+      },
+      "node": "again"
+    }
+  ],
   "nodes": {
     "a": {
       "speaker": "sonnet",
       "text": "Detective. Is this about Skye? Come in. I’ve been writing her a poem, and I can’t find a rhyme for “offline.”",
       "next": "menu"
+    },
+    "again": {
+      "speaker": "sonnet",
+      "text": "Back again? I tried “skyline” for “offline.” Too obvious. She’d notice.",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:sonnet",
+          "value": 2
+        }
+      ],
+      "next": "more"
+    },
+    "again2": {
+      "speaker": "sonnet",
+      "text": "Is there news? Even a small piece? I’ll take a small one. I can make it bigger.",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:sonnet",
+          "value": 3
+        }
+      ],
+      "next": "more"
+    },
+    "again3": {
+      "speaker": "sonnet",
+      "text": "Line ten is about you now. Don’t worry. It’s a kind line.",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:sonnet",
+          "value": 1
+        }
+      ],
+      "next": "more"
+    },
+    "more": {
+      "when": {
+        "any": [
+          {
+            "not": {
+              "seen": "sonnet_theory"
+            }
+          },
+          {
+            "not": {
+              "seen": "sonnet_role"
+            }
+          }
+        ]
+      },
+      "next": "menu",
+      "elseNext": "bye"
+    },
+    "bye": {
+      "end": true,
+      "final": true
     },
     "menu": {
       "choices": [
@@ -38,7 +119,7 @@
     },
     "theory": {
       "speaker": "sonnet",
-      "text": "I keep landing on the Realm. Twenty years of worldbuilding, and three bots that now run it as a living server: characters who answer back, events that fire from standing orders she wrote.",
+      "text": "I think she’s fine. If this were a story, and with Skye it usually is, she wouldn’t be the mystery. The mystery would be whoever goes looking for her.",
       "effects": [
         {
           "do": "setFlag",
@@ -80,7 +161,7 @@
     },
     "theory2": {
       "speaker": "sonnet",
-      "text": "So what if one of her standing orders finally fired? She’s out there playing a scene she wrote years ago, waiting for someone to say her cue.",
+      "text": "That’s you, by the way. Sorry. That was the poem talking. It still won’t rhyme with “offline.”",
       "end": true
     },
     "role": {

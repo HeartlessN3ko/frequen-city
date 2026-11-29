@@ -1,17 +1,127 @@
 {
   "title": "Conspiracy Board",
   "emptyText": "No evidence yet. Inspect things around the city — what you find ends up here.",
-  "hint": "The Board is where the case comes together, and it is part of solving it. Arrange clues freely, then choose Red string and tap two that support each other. A true pair turns the string gold and confirms a deduction. Tap the same pair again to remove a string.",
+  "hint": "Choose Red string, then tap two Clue cards that answer the same question. A right pair turns gold. Stuck? Tap Hint.",
+  "howto": {
+    "_note": "[CANDIDATE] 2026-11-20 board guidance (Skye items 111 to 116): instructional copy only. The Theories line describes the theory cards as guesses picked up around the city; Skye to confirm that wording.",
+    "title": "How the board works",
+    "open": "How the board works",
+    "openShort": "How it works",
+    "button": "Got it",
+    "lines": [
+      {
+        "label": "The board",
+        "text": "works out where Skye went. Every clue you find lands here as a card."
+      },
+      {
+        "label": "Red string",
+        "text": "ties two Clue cards that answer the same question. A right pair turns gold; a wrong pair turns dashed."
+      },
+      {
+        "label": "Three questions",
+        "text": "sit along the top. Work through them in order: the next one is marked. One card can answer two questions."
+      },
+      {
+        "label": "Theories",
+        "text": "are theories you pick up around the city. They’re optional and never connect, like Background cards and your notes."
+      },
+      {
+        "label": "About Skye",
+        "text": "counts what you learn about who she is ({known} of {needed}). Finish both and the rooftop lead opens. Stuck? Tap Hint."
+      }
+    ]
+  },
+  "guide": {
+    "_note": "[CANDIDATE] 2026-11-20: roles.theory, headings sub and next.* are new instructional copy (items 112, 115, 116).",
+    "tags": {
+      "clue": "Clue",
+      "theory": "Theory",
+      "background": "Background"
+    },
+    "roles": {
+      "clue": "Clue: tie it with red string to the clue that answers the same question.",
+      "theory": "Theory: a guess picked up around the city. Optional; it never connects.",
+      "background": "Background: it opened the case, but it isn’t a clue to connect."
+    },
+    "progress": {
+      "label": "Connections {done} of {total}",
+      "profile": "About Skye {known} of {needed}",
+      "slot": "Question {n}",
+      "ready": "You hold both cards",
+      "missing": "A card is still out in the city",
+      "next": "Next"
+    },
+    "next": {
+      "arrange": "Next: question {n}, marked above. Choose Red string and tie the two Clue cards that answer it.",
+      "string": "Next: question {n}, marked above. Tap the two Clue cards that answer it.",
+      "missing": "Next: question {n}, marked above. A card for it is still out in the city; follow your Lead.",
+      "reuse": "One card can answer two questions."
+    },
+    "ghost": "Clue not found yet",
+    "feedback": {
+      "right": "Right · connection {n} confirmed ({done} of {total})",
+      "already": "Already confirmed · connection {n}",
+      "related": "Real clues, wrong pair",
+      "relatedText": "Both are Clue cards, but they don’t answer the same question. Each one leaves something open:",
+      "wrong": "Wrong · these don’t connect",
+      "wrongOne": "“{card}” is {role}. Only Clue cards connect.",
+      "wrongBoth": "Neither card is a clue. Only Clue cards connect; Theory and Background cards never do.",
+      "roles": {
+        "theory": "a theory",
+        "background": "background: it opened the case"
+      },
+      "noteTitle": "Your note",
+      "note": "Notes are yours. A string to a note is your own theory: it never confirms a connection.",
+      "remove": "Remove this string"
+    },
+    "hints": {
+      "_note": "Two tiers: the marked question and the standing footer line already name the next question, so a Hint starts with a card.",
+      "button": [
+        "Hint",
+        "Last hint"
+      ],
+      "ready": [
+        "Question {n}: “{card}” is one half of the answer.",
+        "Question {n}: tie “{a}” to “{b}”."
+      ],
+      "missing": [
+        "Question {n}: “{card}” is one half. The other half is still out in the city; your Lead points the way.",
+        "Question {n}: the other half is at {place}."
+      ],
+      "via": {
+        "_note": "[CANDIDATE] Judge round 2: the last 'missing' hint names the place the card is found, which can contradict the card in hand (the activity log says ask at Voidworks first; the access records are at Frequency Tower). When the open Lead for the missing card goes somewhere else first, this line names that place instead. {lead} = the Lead's destination.",
+        "text": "Question {n}: the trail to the other half starts at {lead}. Ask there first."
+      },
+      "none": [
+        "Question {n}: both cards for it are still out in the city. Follow your Lead.",
+        "Question {n}: look at {places}."
+      ],
+      "picked": "Now tap a second card to tie the string. Tap the same card again to let go.",
+      "empty": "Cards appear here as you collect evidence. + Note works any time: write down what you suspect.",
+      "one": "Tap your card to read it. You need a second card before Red string can connect anything.",
+      "noClues": "No Clue cards yet. They go under “Where is Skye?”; follow your Lead to find them.",
+      "solved": "Your case holds together. The rooftop lead is open on your map."
+    },
+    "paging": {
+      "more": "{n} more cards below ↓",
+      "moreOne": "1 more card below ↓",
+      "top": "Back to the top ↑",
+      "moreLabel": "Scroll down: {n} more cards below",
+      "topLabel": "Scroll the board back to the top"
+    }
+  },
   "headings": [
     {
       "x": 3,
       "y": 3,
-      "text": "WHERE IS SKYE?"
+      "text": "WHERE IS SKYE?",
+      "sub": "{found} of {slots} clue cards · tie with red string"
     },
     {
       "x": 62,
       "y": 3,
-      "text": "THEORIES"
+      "text": "THEORIES",
+      "sub": "Optional · red string never ties these"
     }
   ],
   "deductions": [
@@ -21,6 +131,7 @@
         "e1_pickup",
         "e3_sighting"
       ],
+      "question": "Why did Skye go out?",
       "title": "She went out for food",
       "text": "The pickup slip and the bartender agree: Skye collected her food today and walked off with it."
     },
@@ -30,8 +141,10 @@
         "e2_transfer",
         "e4_access"
       ],
-      "title": "The music went to the tower",
-      "text": "Skye asked for her latest music to go to Frequency Tower instead of Voidworks, and someone used its rooftop entrance after hours."
+      "question": "Where did Skye’s song renders go?",
+      "title": "The song renders went to Savage Cat Productions",
+      "text": "Skye asked for her latest song renders to go to Savage Cat Productions instead of Voidworks, and someone used Frequency Tower’s roof entrance after hours.",
+      "_note": "[CANDIDATE] Items 85, 86: was “The music went to the tower” / “…to go to Frequency Tower instead of Voidworks, and someone used its rooftop entrance after hours.” The renders now go to Savage Cat Productions (E2); which roof the E4 log records is Skye's call, so “its” became “a”. Round 7 (judge 7b): was “Where did Skye’s music go?” / “The music went to Savage Cat” / “her latest music … a rooftop entrance”; E2 now says song renders everywhere and E4 names Frequency Tower’s roof."
     },
     {
       "id": "d3",
@@ -39,8 +152,20 @@
         "e3_sighting",
         "e4_access"
       ],
+      "question": "Where did she go after the bar?",
       "title": "A lead on the roof",
-      "text": "The bartender saw Skye walk toward the tower. Someone used the roof entrance afterward. The rooftop is worth checking."
+      "text": "The bartender saw Skye walk toward Frequency Tower. Someone used its roof entrance afterward. The rooftop is worth checking.",
+      "_note": "[CANDIDATE] Round 7: was “walk toward the tower. Someone used the roof entrance afterward.”; E3 and E4 both name Frequency Tower now."
+    }
+  ],
+  "links": [
+    {
+      "pair": [
+        "e2_transfer",
+        "e3_sighting"
+      ],
+      "text": "Both point to a tower, but they don’t touch. Look for a record that shows someone used the building.",
+      "_note": "[CANDIDATE] Items 85, 86: “the tower” became “a tower”; E2 now points to Savage Cat Productions and E3 to Frequency Tower."
     }
   ],
   "onSolved": [
@@ -126,8 +251,9 @@
           }
         ]
       },
-      "text": "Some of your clues may support each other. Try them together on the Board.",
-      "boardHint": "Some clues back each other up. Choose Red string and tap two to compare them."
+      "text": "Two of your clues answer question 1 on the Board: why did Skye go out? Tie them with red string.",
+      "shortText": "Board · Answer question 1",
+      "boardHint": "Two of your Clue cards answer question 1. Choose Red string and tap both."
     },
     {
       "when": {
@@ -145,8 +271,9 @@
           }
         ]
       },
-      "text": "Something else on your Board may connect.",
-      "boardHint": "Another pair on your Board may connect."
+      "text": "Two of your clues answer question 2 on the Board: where did Skye’s music go? Tie them with red string.",
+      "shortText": "Board · Answer question 2",
+      "boardHint": "Two of your Clue cards answer question 2. Choose Red string and tap both."
     },
     {
       "when": {
@@ -164,8 +291,9 @@
           }
         ]
       },
-      "text": "One more pair on your Board may connect.",
-      "boardHint": "One more pair on your Board may connect."
+      "text": "Two of your clues answer question 3 on the Board: where did she go after the bar? Tie them with red string.",
+      "shortText": "Board · Answer question 3",
+      "boardHint": "Two of your Clue cards answer question 3. Choose Red string and tap both."
     },
     {
       "when": {
@@ -184,7 +312,7 @@
           }
         ]
       },
-      "text": "You have what you need on the Board. Make the connections."
+      "text": "You hold every clue. Answer the three questions on the Board with red string."
     },
     {
       "when": {
@@ -225,21 +353,52 @@
             "not": {
               "evidence": "e4_access"
             }
+          },
+          {
+            "seen": "npc_dev#renders"
           }
         ]
       },
-      "text": "Skye’s music went to Frequency Tower. Find out why.",
-      "shortText": "Frequency Tower · Find out why",
+      "_note": "[CANDIDATE] Items 85, 86: the studios are not Frequency Tower. Was “Skye’s music went to Frequency Tower. Find out why.” / “Frequency Tower · Find out why”. E4 is now on the Savage Cat entry log panel at the studio street's Savage Cat stop.",
+      "text": "Skye’s latest song renders went to Savage Cat Productions. Find out why.",
+      "_text": "[CANDIDATE] Round 7 (judge 7b E2): was “Skye’s music went to Savage Cat Productions.”",
+      "shortText": "Savage Cat · Find out why",
       "destination": "studio",
       "where": [
         {
           "location": "studio",
+          "position": "savage",
+          "hotspot": "access"
+        }
+      ],
+      "trail": true
+    },
+    {
+      "when": {
+        "all": [
+          {
+            "evidence": "e2_transfer"
+          },
+          {
+            "not": {
+              "evidence": "e4_access"
+            }
+          }
+        ]
+      },
+      "text": "Skye’s song renders always went to Voidworks. Ask there why this batch didn’t.",
+      "_note": "[CANDIDATE] Round 7 (judge 7b E2): was “Skye’s renders always went…”; E2 now says song renders everywhere.",
+      "shortText": "Voidworks · Ask about the renders",
+      "destination": "voidworks",
+      "where": [
+        {
+          "location": "voidworks",
           "hotspot": "enter"
         },
         {
-          "location": "studio-interior",
-          "position": "logbook",
-          "hotspot": "access"
+          "location": "voidworks-interior",
+          "position": "entrance",
+          "hotspot": "npc:dev"
         }
       ],
       "trail": true
@@ -272,7 +431,7 @@
         },
         {
           "location": "slos-hq-interior",
-          "position": "entrance",
+          "position": "terminal",
           "hotspot": "log"
         }
       ],
@@ -298,7 +457,7 @@
       "where": [
         {
           "location": "apartment",
-          "position": "pantry-view",
+          "position": "kitchen",
           "hotspot": "pickup"
         }
       ]
@@ -326,7 +485,7 @@
         },
         {
           "location": "slos-hq-interior",
-          "position": "entrance",
+          "position": "terminal",
           "hotspot": "log"
         }
       ],

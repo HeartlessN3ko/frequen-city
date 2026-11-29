@@ -1,8 +1,23 @@
 {
+  "_note": "Repeat visits rotate back/back2/back3 through the talk:librarian flag.",
   "start": "a",
   "hub": "menu",
   "farewell": "end",
   "entries": [
+    {
+      "when": {
+        "flag": "talk:librarian",
+        "equals": 2
+      },
+      "node": "back2"
+    },
+    {
+      "when": {
+        "flag": "talk:librarian",
+        "equals": 3
+      },
+      "node": "back3"
+    },
     {
       "when": {
         "seen": "npc_librarian#a"
@@ -19,7 +34,72 @@
     "back": {
       "speaker": "librarian",
       "text": "You again. Library voice, please.",
-      "next": "menu"
+      "next": "more",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:librarian",
+          "value": 2
+        }
+      ]
+    },
+    "back2": {
+      "speaker": "librarian",
+      "text": "Skye’s assistant returns her journals the day before they’re due. Every time. I’ve never once fined that account. It’s a little upsetting.",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:librarian",
+          "value": 3
+        }
+      ],
+      "next": "more"
+    },
+    "back3": {
+      "speaker": "librarian",
+      "text": "Returns go in the slot. Questions come to me. Detectives, apparently, go everywhere.",
+      "effects": [
+        {
+          "do": "setFlag",
+          "flag": "talk:librarian",
+          "value": 1
+        }
+      ],
+      "next": "more"
+    },
+    "more": {
+      "when": {
+        "any": [
+          {
+            "all": [
+              {
+                "flag": "briefed"
+              },
+              {
+                "not": {
+                  "seen": "npc_librarian#skye"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "seen": "npc_librarian#wrote"
+            }
+          },
+          {
+            "not": {
+              "seen": "npc_librarian#card"
+            }
+          }
+        ]
+      },
+      "next": "menu",
+      "elseNext": "bye"
+    },
+    "bye": {
+      "end": true,
+      "final": true
     },
     "menu": {
       "choices": [
@@ -74,7 +154,8 @@
     },
     "wrote": {
       "speaker": "librarian",
-      "text": "The Life of Skye. For that one she built a make-believe browser that digs through the old internet.",
+      "text": "The Life of Skye. A documentary told by AIs a thousand years from now, piecing her life together from what she left online.",
+      "_text": "Skye 2026-11-21: the documentary description is right (matches the approved shelf card); replaces the make-believe browser line.",
       "end": true
     },
     "card": {
